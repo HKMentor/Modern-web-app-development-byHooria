@@ -1,0 +1,64 @@
+/* style.css */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #74ebd5, #ACB6E5);
+  text-align: center;
+  padding: 50px 20px;
+  transition: background 0.5s ease;
+}
+
+h1 {
+  font-size: 3rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.instructions {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+input[type="number"] {
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  margin-right: 10px;
+  width: 150px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.result {
+  font-size: 1.5rem;
+  margin-top: 30px;
+  color: #222;
+}
+
+#avatar {
+  margin-top: 40px;
+  height: 200px;
+  display: none;
+}
+
+.win {
+  background: linear-gradient(to right, #00b09b, #96c93d);
+}
+
+.lose {
+  background: linear-gradient(to right, #ff416c, #ff4b2b);
+}

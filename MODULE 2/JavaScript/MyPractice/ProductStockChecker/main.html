@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Checker App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #dae2f8, #d6a4a4);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .product-list {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .product-list ul {
+      padding-left: 20px;
+    }
+
+    .product-list li {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 80%;
+      max-width: 300px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 10px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    .output {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      padding: 12px;
+      border-left: 5px solid #28a745;
+      background-color: #f8f9fa;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+      input[type="text"] {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+      button {
+        margin: 10px 0 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🛍️ Stock Checker</h1>
+
+    <div class="product-list">
+      <h3>Available Products:</h3>
+      <ul id="availableList"></ul>
+    </div>
+
+    <div>
+      <input type="text" id="searchInput" placeholder="Search product name" />
+      <button onclick="searchProduct()">Search</button>
+      <div class="output" id="outputArea"></div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { name: "Laptop", inStock: true },
+      { name: "Mobile", inStock: false },
+      { name: "Headphones", inStock: true },
+      { name: "Smartwatch", inStock: true },
+      { name: "Charger", inStock: false }
+    ];
+
+    const availableList = document.getElementById("availableList");
+    const outputArea = document.getElementById("outputArea");
+
+    // Populate available products using for loop
+    for (let i = 0; i < products.length; i++) {
+      if (!products[i].inStock) continue;
+      const li = document.createElement("li");
+      li.textContent = "✅ " + products[i].name;
+      availableList.appendChild(li);
+    }
+
+    function searchProduct() {
+      const search = document.getElementById("searchInput").value.trim();
+      let found = false;
+      let i = 0;
+
+      while (i < products.length) {
+        if (products[i].name === search) {
+          found = true;
+          if (products[i].inStock) {
+            outputArea.textContent = `✅ ${search} is in stock.`;
+            outputArea.style.borderLeftColor = '#28a745';
+          } else {
+            outputArea.textContent = `❌ ${search} is out of stock.`;
+            outputArea.style.borderLeftColor = '#dc3545';
+          }
+          break;
+        }
+        i++;
+      }
+
+      if (!found) {
+        outputArea.textContent = `❓ ${search} not found in product list.`;
+        outputArea.style.borderLeftColor = '#ffc107';
+      }
+    }
+  </script>
+</body>
+</html>
